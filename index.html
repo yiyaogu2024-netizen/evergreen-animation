@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101310">
+<title>Evergreen | Animation</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101310;color:#fff}
+main{height:100%;height:100dvh;display:flex;align-items:center;justify-content:center;position:relative}
+video{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#101310}
+#start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:48px;border:1px solid #e7f0df;color:#edf5e8;background:#24362cee;padding:13px 22px;font:600 16px system-ui,sans-serif;border-radius:8px;cursor:pointer}
+#start[hidden]{display:none}
+</style>
+</head>
+<body>
+<main aria-label="Evergreen animation">
+<video id="animation" src="animation.mp4" autoplay loop muted playsinline preload="auto" aria-label="Evergreen continuous animation"></video>
+<button id="start" hidden type="button">Tap to play / 点击播放</button>
+</main>
+<script>
+const v=document.getElementById('animation');
+const start=document.getElementById('start');
+v.muted=true;
+async function play(){
+  try{await v.play();start.hidden=true;}catch(e){start.hidden=false;}
+}
+start.addEventListener('click',play);
+v.addEventListener('playing',()=>{start.hidden=true;});
+v.addEventListener('ended',()=>{v.currentTime=0;play();});
+window.addEventListener('pageshow',play);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&v.paused)play();});
+v.addEventListener('click',()=>{if(v.paused)play();});
+play();
+</script>
+</body>
+</html>
